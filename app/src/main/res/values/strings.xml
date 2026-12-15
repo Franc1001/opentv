@@ -604,12 +604,12 @@
     <string name="onboarding_guide_url_optional">Guide (XMLTV) URL — optional</string>
     <string name="onboarding_guide_blank_help">Leave blank to use your provider\'s guide automatically.</string>
     <string name="onboarding_user_agent_help">Some providers block unfamiliar apps with a 403. If every channel fails, try a common player\'s User-Agent here.</string>
-    <string name="onboarding_backup_servers">Backup servers (optional)</string>
-    <string name="onboarding_backup_servers_help">Other server addresses for this same account, one per line. If the main one stops answering, the app switches to the next on its own.</string>
-    <string name="player_switch_server">Switch server</string>
-    <string name="player_switched_server">Now using %1$s</string>
-    <string name="settings_epg_offset">Time offset</string>
-    <string name="settings_epg_offset_value">%1$s h</string>
+    <string name="onboarding_backup_servers" translatable="false">Backup servers (optional)</string>
+    <string name="onboarding_backup_servers_help" translatable="false">Other server addresses for this same account, one per line. If the main one stops answering, the app switches to the next on its own.</string>
+    <string name="player_switch_server" translatable="false">Switch server</string>
+    <string name="player_switched_server" translatable="false">Now using %1$s</string>
+    <string name="settings_epg_offset" translatable="false">Time offset</string>
+    <string name="settings_epg_offset_value" translatable="false">%1$s h</string>
     <string name="onboarding_timezone_optional">Timezone — optional</string>
     <string name="onboarding_timezone_help">The provider\'s own timezone, e.g. Europe/Paris. Catch-up links ask for the recording on that clock, not on this device\'s. Leave blank to use your device\'s time.</string>
     <string name="onboarding_working">Working…</string>
