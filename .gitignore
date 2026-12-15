@@ -43,3 +43,6 @@ __pycache__/
 *.log
 .env
 .claude/
+
+# FFmpeg decoder, downloaded by CI
+app/libs/*.aar

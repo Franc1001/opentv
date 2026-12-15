@@ -159,6 +159,9 @@ dependencies {
     implementation(libs.media3.session)
     implementation(libs.media3.datasource.okhttp)
     implementation(libs.media3.muxer)
+    // Media3's FFmpeg audio decoder, built by .github/workflows/ffmpeg.yml and downloaded into
+    // libs/ by the app workflows. Optional: a build without it plays everything the device can.
+    fileTree("libs") { include("media3-decoder-ffmpeg-*.aar") }.files.forEach { implementation(files(it)) }
 
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)

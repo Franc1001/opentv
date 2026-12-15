@@ -30,6 +30,15 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Get the FFmpeg audio decoder
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p app/libs
+          gh release download ffmpeg-1.11.0 --repo "${{ github.repository }}" -p '*.aar' -D app/libs \
+            || echo "::warning::FFmpeg decoder not found; building without it"
+          ls -la app/libs
+
       - name: Unit tests
         run: .github/scripts/gradle.sh test --stacktrace
 

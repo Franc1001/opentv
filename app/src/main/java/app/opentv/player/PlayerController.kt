@@ -284,18 +284,23 @@ class PlayerController(
     /**
      * The renderers factory, and with it the decoder choice.
      *
-     * Only built when the user asked for the software decoder: the default factory is
-     * ExoPlayer's, and a custom one has to be told to keep the decoder fallback on so a
-     * codec that refuses to start is not the end of the road.
+     * Extension renderers are on: when the FFmpeg audio decoder is bundled (see
+     * .github/workflows/ffmpeg.yml), it takes over the audio formats the device cannot decode
+     * itself — AC-3, E-AC-3, DTS, MP2, TrueHD — which IPTV broadcast feeds use a lot and many
+     * boxes and tablets play as silence. The device's own decoders still come first. Without the
+     * library in the APK this changes nothing: the renderer is looked up by name and skipped.
+     *
+     * Decoder fallback is kept on so a codec that refuses to start is not the end of the road.
      */
-    private val renderersFactory: DefaultRenderersFactory? =
-        if (decoderPreference == DecoderPreference.SOFTWARE_FIRST) {
-            DefaultRenderersFactory(context)
-                .setMediaCodecSelector(SoftwareFirstCodecSelector())
-                .setEnableDecoderFallback(true)
-        } else {
-            null
-        }
+    private val renderersFactory: DefaultRenderersFactory =
+        DefaultRenderersFactory(context)
+            .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
+            .setEnableDecoderFallback(true)
+            .apply {
+                if (decoderPreference == DecoderPreference.SOFTWARE_FIRST) {
+                    setMediaCodecSelector(SoftwareFirstCodecSelector())
+                }
+            }
 
     val player: ExoPlayer = ExoPlayer.Builder(context)
         .setSeekBackIncrementMs(SEEK_INCREMENT_MILLIS)
@@ -307,7 +312,7 @@ class PlayerController(
         )
         .setTrackSelector(trackSelector)
         .setLivePlaybackSpeedControl(livePlaybackSpeedControl)
-        .apply { renderersFactory?.let { setRenderersFactory(it) } }
+        .setRenderersFactory(renderersFactory)
         .setLoadControl(
             DefaultLoadControl.Builder()
                 .setBufferDurationsMs(
