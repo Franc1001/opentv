@@ -86,3 +86,21 @@ jobs:
           files: dist/*.apk
           generate_release_notes: false
           body_path: release-notes.md
+
+      # Writes the outcome to the ci-results branch, so it can be read with git alone.
+      - name: Report the result
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/ci && cd /tmp/ci
+          git init -q && git checkout -q -b ci-results
+          echo "workflow=${{ github.workflow }} run=${{ github.run_id }} ref=${{ github.ref_name }} sha=${{ github.sha }} status=${{ job.status }}" > result.txt
+          if [ -f "$GITHUB_WORKSPACE/gradle-output.log" ]; then
+            grep -E '^e: |^w: .*(ServerFailover|EpgSettings|AddSource)|FAILED|What went wrong|Exception' -A3 "$GITHUB_WORKSPACE/gradle-output.log" | head -400 > errors.txt || true
+            tail -c 150000 "$GITHUB_WORKSPACE/gradle-output.log" > log-tail.txt
+          fi
+          find "$GITHUB_WORKSPACE/app/build/test-results" -name '*.xml' -exec grep -l '<failure' {} + 2>/dev/null | head -20 | while read -r f; do echo "== $f"; grep -A15 '<failure' "$f" | head -40; done > test-failures.txt || true
+          git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "${{ github.workflow }} ${{ github.sha }} ${{ job.status }}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" ci-results
