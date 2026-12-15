@@ -1,0 +1,314 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: test
+
+> Configure project :app
+WARNING: The option setting 'android.enableResourceOptimizations=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 9.0 of the Android Gradle plugin.
+
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preGithubDebugUnitTestBuild UP-TO-DATE
+> Task :app:preGithubReleaseBuild UP-TO-DATE
+> Task :app:preGithubDebugBuild UP-TO-DATE
+> Task :app:generateGithubReleaseBuildConfig FROM-CACHE
+> Task :app:javaPreCompileGithubDebugUnitTest FROM-CACHE
+> Task :app:generateGithubDebugBuildConfig FROM-CACHE
+> Task :app:buildKotlinToolingMetadata
+> Task :app:generateGithubDebugResValues FROM-CACHE
+> Task :app:javaPreCompileGithubDebug FROM-CACHE
+> Task :app:generateGithubDebugResources FROM-CACHE
+> Task :app:createGithubDebugCompatibleScreenManifests
+> Task :app:packageGithubDebugResources FROM-CACHE
+> Task :app:parseGithubDebugLocalResources FROM-CACHE
+> Task :app:extractDeepLinksGithubDebug FROM-CACHE
+> Task :app:mapGithubDebugSourceSetPaths
+> Task :app:checkGithubDebugAarMetadata
+> Task :app:checkGithubReleaseAarMetadata
+> Task :app:mergeGithubDebugShaders
+> Task :app:generateGithubReleaseResValues FROM-CACHE
+> Task :app:compileGithubDebugShaders NO-SOURCE
+> Task :app:generateGithubDebugAssets UP-TO-DATE
+> Task :app:mapGithubReleaseSourceSetPaths
+> Task :app:generateGithubReleaseResources FROM-CACHE
+> Task :app:mergeGithubDebugResources FROM-CACHE
+> Task :app:mergeGithubDebugAssets
+> Task :app:createGithubReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksGithubRelease FROM-CACHE
+> Task :app:packageGithubReleaseResources FROM-CACHE
+> Task :app:parseGithubReleaseLocalResources FROM-CACHE
+> Task :app:javaPreCompileGithubRelease FROM-CACHE
+> Task :app:preGithubReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileGithubReleaseUnitTest FROM-CACHE
+> Task :app:mergeGithubReleaseShaders
+> Task :app:compileGithubReleaseShaders NO-SOURCE
+> Task :app:generateGithubReleaseAssets UP-TO-DATE
+> Task :app:mergeGithubReleaseAssets
+> Task :app:prePlayDebugBuild UP-TO-DATE
+> Task :app:generatePlayDebugBuildConfig FROM-CACHE
+> Task :app:checkPlayDebugAarMetadata
+> Task :app:generatePlayDebugResValues FROM-CACHE
+> Task :app:mapPlayDebugSourceSetPaths
+> Task :app:generatePlayDebugResources FROM-CACHE
+> Task :app:mergeGithubReleaseResources FROM-CACHE
+> Task :app:packagePlayDebugResources FROM-CACHE
+> Task :app:processGithubDebugMainManifest
+> Task :app:mergePlayDebugResources FROM-CACHE
+> Task :app:parsePlayDebugLocalResources FROM-CACHE
+> Task :app:processGithubReleaseMainManifest
+> Task :app:extractDeepLinksPlayDebug FROM-CACHE
+> Task :app:processGithubReleaseManifest FROM-CACHE
+> Task :app:createPlayDebugCompatibleScreenManifests
+> Task :app:processGithubDebugManifest FROM-CACHE
+> Task :app:javaPreCompilePlayDebug FROM-CACHE
+> Task :app:prePlayDebugUnitTestBuild UP-TO-DATE
+> Task :app:processGithubDebugManifestForPackage FROM-CACHE
+> Task :app:processGithubReleaseManifestForPackage FROM-CACHE
+> Task :app:javaPreCompilePlayDebugUnitTest FROM-CACHE
+> Task :app:mergePlayDebugShaders
+> Task :app:compilePlayDebugShaders NO-SOURCE
+> Task :app:generatePlayDebugAssets UP-TO-DATE
+> Task :app:mergePlayDebugAssets
+> Task :app:prePlayReleaseBuild UP-TO-DATE
+> Task :app:generatePlayReleaseBuildConfig FROM-CACHE
+> Task :app:checkPlayReleaseAarMetadata
+> Task :app:generatePlayReleaseResValues FROM-CACHE
+> Task :app:mapPlayReleaseSourceSetPaths
+> Task :app:generatePlayReleaseResources FROM-CACHE
+> Task :app:processPlayDebugMainManifest
+> Task :app:processPlayDebugManifest FROM-CACHE
+> Task :app:processPlayDebugManifestForPackage FROM-CACHE
+> Task :app:createPlayReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksPlayRelease FROM-CACHE
+> Task :app:processPlayReleaseMainManifest
+> Task :app:mergePlayReleaseResources FROM-CACHE
+> Task :app:processPlayReleaseManifest FROM-CACHE
+> Task :app:processPlayReleaseManifestForPackage FROM-CACHE
+> Task :app:javaPreCompilePlayRelease FROM-CACHE
+> Task :app:prePlayReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompilePlayReleaseUnitTest FROM-CACHE
+> Task :app:mergePlayReleaseShaders
+> Task :app:compilePlayReleaseShaders NO-SOURCE
+> Task :app:generatePlayReleaseAssets UP-TO-DATE
+> Task :app:mergePlayReleaseAssets
+> Task :app:processGithubReleaseResources
+> Task :app:processPlayDebugResources
+> Task :app:processGithubDebugResources
+> Task :app:convertLinkedResourcesToBinaryGithubRelease FROM-CACHE
+> Task :app:packageGithubDebugUnitTestForUnitTest
+> Task :app:generateGithubDebugUnitTestConfig
+> Task :app:packageGithubReleaseUnitTestForUnitTest
+> Task :app:generateGithubReleaseUnitTestConfig
+> Task :app:packagePlayDebugUnitTestForUnitTest
+> Task :app:generatePlayDebugUnitTestConfig
+> Task :app:packagePlayReleaseResources FROM-CACHE
+> Task :app:parsePlayReleaseLocalResources FROM-CACHE
+> Task :app:processPlayReleaseResources
+> Task :app:kspGithubReleaseKotlin
+> Task :app:kspPlayDebugKotlin
+> Task :app:kspGithubDebugKotlin
+> Task :app:kspPlayReleaseKotlin
+> Task :app:compilePlayReleaseKotlin
+> Task :app:compileGithubReleaseKotlin
+> Task :app:compilePlayDebugKotlin
+> Task :app:compileGithubDebugKotlin
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/data/db/OpenTvDatabase.kt:387:18 'fun fallbackToDestructiveMigration(): RoomDatabase.Builder<OpenTvDatabase>' is deprecated. Replace by overloaded version with parameter to indicate if all tables should be dropped or not.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/diagnostics/DiagnosticsDatabase.kt:163:18 'fun fallbackToDestructiveMigration(): RoomDatabase.Builder<DiagnosticsDatabase>' is deprecated. Replace by overloaded version with parameter to indicate if all tables should be dropped or not.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/recording/HlsRemuxer.kt:102:48 'constructor(p0: OutputStream): FragmentedMp4Muxer.Builder' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/recording/HlsRemuxer.kt:146:78 'constructor(): FragmentedMp4Extractor' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/recording/HlsRemuxer.kt:150:17 'constructor(p0: Int, p1: TimestampAdjuster, p2: TsPayloadReader.Factory): TsExtractor' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/GuidePreview.kt:185:43 'val Icons.Filled.KeyboardArrowLeft: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.KeyboardArrowLeft.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/GuidePreview.kt:199:43 'val Icons.Filled.KeyboardArrowRight: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.KeyboardArrowRight.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/HomeScreen.kt:359:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/OnScreenKeyboard.kt:148:31 'val Icons.Filled.Backspace: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Backspace.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/player/PlayerScreen.kt:1314:30 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/settings/RecordingSettingsScreen.kt:459:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/vod/VodPlayerScreen.kt:401:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/vod/VodPlayerScreen.kt:1114:40 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/update/ApkInstaller.kt:85:36 'static field ACTION_INSTALL_PACKAGE: String' is deprecated. Deprecated in Java.
+
+> Task :app:compilePlayReleaseKotlin
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/data/db/OpenTvDatabase.kt:387:18 'fun fallbackToDestructiveMigration(): RoomDatabase.Builder<OpenTvDatabase>' is deprecated. Replace by overloaded version with parameter to indicate if all tables should be dropped or not.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/diagnostics/DiagnosticsDatabase.kt:163:18 'fun fallbackToDestructiveMigration(): RoomDatabase.Builder<DiagnosticsDatabase>' is deprecated. Replace by overloaded version with parameter to indicate if all tables should be dropped or not.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/recording/HlsRemuxer.kt:102:48 'constructor(p0: OutputStream): FragmentedMp4Muxer.Builder' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/recording/HlsRemuxer.kt:146:78 'constructor(): FragmentedMp4Extractor' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/recording/HlsRemuxer.kt:150:17 'constructor(p0: Int, p1: TimestampAdjuster, p2: TsPayloadReader.Factory): TsExtractor' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/GuidePreview.kt:185:43 'val Icons.Filled.KeyboardArrowLeft: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.KeyboardArrowLeft.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/GuidePreview.kt:199:43 'val Icons.Filled.KeyboardArrowRight: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.KeyboardArrowRight.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/HomeScreen.kt:359:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/OnScreenKeyboard.kt:148:31 'val Icons.Filled.Backspace: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Backspace.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/player/PlayerScreen.kt:1314:30 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/settings/RecordingSettingsScreen.kt:459:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/vod/VodPlayerScreen.kt:401:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/vod/VodPlayerScreen.kt:1114:40 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/update/ApkInstaller.kt:85:36 'static field ACTION_INSTALL_PACKAGE: String' is deprecated. Deprecated in Java.
+
+> Task :app:compileGithubReleaseKotlin
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/data/db/OpenTvDatabase.kt:387:18 'fun fallbackToDestructiveMigration(): RoomDatabase.Builder<OpenTvDatabase>' is deprecated. Replace by overloaded version with parameter to indicate if all tables should be dropped or not.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/diagnostics/DiagnosticsDatabase.kt:163:18 'fun fallbackToDestructiveMigration(): RoomDatabase.Builder<DiagnosticsDatabase>' is deprecated. Replace by overloaded version with parameter to indicate if all tables should be dropped or not.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/recording/HlsRemuxer.kt:102:48 'constructor(p0: OutputStream): FragmentedMp4Muxer.Builder' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/recording/HlsRemuxer.kt:146:78 'constructor(): FragmentedMp4Extractor' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/recording/HlsRemuxer.kt:150:17 'constructor(p0: Int, p1: TimestampAdjuster, p2: TsPayloadReader.Factory): TsExtractor' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/GuidePreview.kt:185:43 'val Icons.Filled.KeyboardArrowLeft: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.KeyboardArrowLeft.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/GuidePreview.kt:199:43 'val Icons.Filled.KeyboardArrowRight: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.KeyboardArrowRight.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/HomeScreen.kt:359:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/OnScreenKeyboard.kt:148:31 'val Icons.Filled.Backspace: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Backspace.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/player/PlayerScreen.kt:1314:30 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/settings/RecordingSettingsScreen.kt:459:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/vod/VodPlayerScreen.kt:401:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/vod/VodPlayerScreen.kt:1114:40 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/update/ApkInstaller.kt:85:36 'static field ACTION_INSTALL_PACKAGE: String' is deprecated. Deprecated in Java.
+
+> Task :app:compilePlayDebugKotlin
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/data/db/OpenTvDatabase.kt:387:18 'fun fallbackToDestructiveMigration(): RoomDatabase.Builder<OpenTvDatabase>' is deprecated. Replace by overloaded version with parameter to indicate if all tables should be dropped or not.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/diagnostics/DiagnosticsDatabase.kt:163:18 'fun fallbackToDestructiveMigration(): RoomDatabase.Builder<DiagnosticsDatabase>' is deprecated. Replace by overloaded version with parameter to indicate if all tables should be dropped or not.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/recording/HlsRemuxer.kt:102:48 'constructor(p0: OutputStream): FragmentedMp4Muxer.Builder' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/recording/HlsRemuxer.kt:146:78 'constructor(): FragmentedMp4Extractor' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/recording/HlsRemuxer.kt:150:17 'constructor(p0: Int, p1: TimestampAdjuster, p2: TsPayloadReader.Factory): TsExtractor' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/GuidePreview.kt:185:43 'val Icons.Filled.KeyboardArrowLeft: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.KeyboardArrowLeft.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/GuidePreview.kt:199:43 'val Icons.Filled.KeyboardArrowRight: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.KeyboardArrowRight.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/HomeScreen.kt:359:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/channels/OnScreenKeyboard.kt:148:31 'val Icons.Filled.Backspace: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Backspace.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/player/PlayerScreen.kt:1314:30 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/settings/RecordingSettingsScreen.kt:459:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/vod/VodPlayerScreen.kt:401:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/ui/vod/VodPlayerScreen.kt:1114:40 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/opentv/opentv/app/src/main/java/app/opentv/update/ApkInstaller.kt:85:36 'static field ACTION_INSTALL_PACKAGE: String' is deprecated. Deprecated in Java.
+
+> Task :app:processGithubReleaseJavaRes
+> Task :app:processGithubDebugJavaRes
+> Task :app:compileGithubDebugJavaWithJavac
+> Task :app:compileGithubReleaseJavaWithJavac
+> Task :app:compilePlayReleaseJavaWithJavac
+> Task :app:compilePlayDebugJavaWithJavac
+> Task :app:bundleGithubDebugClassesToCompileJar
+> Task :app:bundleGithubReleaseClassesToCompileJar
+> Task :app:bundleGithubReleaseClassesToRuntimeJar
+> Task :app:bundleGithubDebugClassesToRuntimeJar
+> Task :app:bundlePlayDebugClassesToCompileJar
+> Task :app:bundlePlayDebugClassesToRuntimeJar
+> Task :app:processPlayDebugJavaRes
+> Task :app:bundlePlayReleaseClassesToRuntimeJar
+> Task :app:bundlePlayReleaseClassesToCompileJar
+> Task :app:kspGithubDebugUnitTestKotlin
+> Task :app:kspPlayReleaseUnitTestKotlin
+> Task :app:kspPlayDebugUnitTestKotlin
+> Task :app:kspGithubReleaseUnitTestKotlin
+
+> Task :app:compilePlayDebugUnitTestKotlin
+w: file:///home/runner/work/opentv/opentv/app/src/test/java/app/opentv/DatabaseMigrationTest.kt:57:18 'constructor(instrumentation: Instrumentation, assetsFolder: String, openFactory: SupportSQLiteOpenHelper.Factory = ...): MigrationTestHelper' is deprecated. Cannot be used to run migration tests involving auto migrations.
+        To test an auto migrations, you must use the constructors that receives the database
+        class as parameter.
+w: file:///home/runner/work/opentv/opentv/app/src/test/java/app/opentv/DatabaseMigrationTest.kt:59:13 Java type mismatch: inferred type is 'String?', but 'String' was expected.
+
+> Task :app:compilePlayDebugUnitTestJavaWithJavac NO-SOURCE
+
+> Task :app:compileGithubDebugUnitTestKotlin
+w: file:///home/runner/work/opentv/opentv/app/src/test/java/app/opentv/DatabaseMigrationTest.kt:57:18 'constructor(instrumentation: Instrumentation, assetsFolder: String, openFactory: SupportSQLiteOpenHelper.Factory = ...): MigrationTestHelper' is deprecated. Cannot be used to run migration tests involving auto migrations.
+        To test an auto migrations, you must use the constructors that receives the database
+        class as parameter.
+w: file:///home/runner/work/opentv/opentv/app/src/test/java/app/opentv/DatabaseMigrationTest.kt:59:13 Java type mismatch: inferred type is 'String?', but 'String' was expected.
+
+> Task :app:compileGithubReleaseUnitTestKotlin
+w: file:///home/runner/work/opentv/opentv/app/src/test/java/app/opentv/DatabaseMigrationTest.kt:57:18 'constructor(instrumentation: Instrumentation, assetsFolder: String, openFactory: SupportSQLiteOpenHelper.Factory = ...): MigrationTestHelper' is deprecated. Cannot be used to run migration tests involving auto migrations.
+        To test an auto migrations, you must use the constructors that receives the database
+        class as parameter.
+w: file:///home/runner/work/opentv/opentv/app/src/test/java/app/opentv/DatabaseMigrationTest.kt:59:13 Java type mismatch: inferred type is 'String?', but 'String' was expected.
+
+> Task :app:compileGithubReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compileGithubDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processGithubReleaseUnitTestJavaRes
+> Task :app:processPlayDebugUnitTestJavaRes
+
+> Task :app:compilePlayReleaseUnitTestKotlin
+w: file:///home/runner/work/opentv/opentv/app/src/test/java/app/opentv/DatabaseMigrationTest.kt:57:18 'constructor(instrumentation: Instrumentation, assetsFolder: String, openFactory: SupportSQLiteOpenHelper.Factory = ...): MigrationTestHelper' is deprecated. Cannot be used to run migration tests involving auto migrations.
+        To test an auto migrations, you must use the constructors that receives the database
+        class as parameter.
+w: file:///home/runner/work/opentv/opentv/app/src/test/java/app/opentv/DatabaseMigrationTest.kt:59:13 Java type mismatch: inferred type is 'String?', but 'String' was expected.
+
+> Task :app:processGithubDebugUnitTestJavaRes
+> Task :app:compilePlayReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:convertLinkedResourcesToBinaryPlayRelease FROM-CACHE
+> Task :app:packagePlayReleaseUnitTestForUnitTest
+> Task :app:generatePlayReleaseUnitTestConfig
+> Task :app:processPlayReleaseJavaRes
+> Task :app:processPlayReleaseUnitTestJavaRes
+> Task :app:testPlayDebugUnitTest
+> Task :app:testGithubReleaseUnitTest
+> Task :app:testGithubDebugUnitTest
+> Task :app:testPlayReleaseUnitTest
+> Task :app:test
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797337785700.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/opentv/opentv/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 52s
+123 actionable tasks: 77 executed, 46 from cache
+Configuration cache entry stored.
+Calculating task graph as no cached configuration is available for tasks: assembleGithubDebug
+
+> Configure project :app
+WARNING: The option setting 'android.enableResourceOptimizations=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 9.0 of the Android Gradle plugin.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preGithubDebugBuild UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:mergeGithubDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateGithubDebugBuildConfig UP-TO-DATE
+> Task :app:createGithubDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:checkGithubDebugAarMetadata UP-TO-DATE
+> Task :app:generateGithubDebugResValues UP-TO-DATE
+> Task :app:javaPreCompileGithubDebug UP-TO-DATE
+> Task :app:generateGithubDebugResources UP-TO-DATE
+> Task :app:mapGithubDebugSourceSetPaths UP-TO-DATE
+> Task :app:mergeGithubDebugShaders UP-TO-DATE
+> Task :app:packageGithubDebugResources UP-TO-DATE
+> Task :app:mergeGithubDebugResources UP-TO-DATE
+> Task :app:extractDeepLinksGithubDebug UP-TO-DATE
+> Task :app:parseGithubDebugLocalResources UP-TO-DATE
+> Task :app:compileGithubDebugShaders NO-SOURCE
+> Task :app:generateGithubDebugAssets UP-TO-DATE
+> Task :app:mergeGithubDebugAssets UP-TO-DATE
+> Task :app:processGithubDebugMainManifest UP-TO-DATE
+> Task :app:processGithubDebugManifest UP-TO-DATE
+> Task :app:processGithubDebugManifestForPackage UP-TO-DATE
+> Task :app:compressGithubDebugAssets FROM-CACHE
+> Task :app:processGithubDebugResources UP-TO-DATE
+> Task :app:kspGithubDebugKotlin UP-TO-DATE
+> Task :app:compileGithubDebugKotlin UP-TO-DATE
+> Task :app:compileGithubDebugJavaWithJavac UP-TO-DATE
+> Task :app:checkGithubDebugDuplicateClasses
+> Task :app:processGithubDebugJavaRes UP-TO-DATE
+> Task :app:l8DexDesugarLibGithubDebug FROM-CACHE
+> Task :app:mergeLibDexGithubDebug FROM-CACHE
+> Task :app:mergeGithubDebugJniLibFolders
+> Task :app:desugarGithubDebugFileDependencies
+> Task :app:mergeGithubDebugJavaResource
+> Task :app:mergeGithubDebugNativeLibs
+> Task :app:validateSigningGithubDebug
+> Task :app:writeGithubDebugAppMetadata
+> Task :app:writeGithubDebugSigningConfigVersions
+
+> Task :app:stripGithubDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libffmpegJNI.so. Run with --info option to learn more.
+
+> Task :app:dexBuilderGithubDebug
+> Task :app:mergeExtDexGithubDebug
+> Task :app:mergeGithubDebugGlobalSynthetics FROM-CACHE
+> Task :app:mergeProjectDexGithubDebug
+> Task :app:packageGithubDebug
+> Task :app:assembleGithubDebug
+> Task :app:createGithubDebugApkListingFileRedirect
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797338072311.json
+
+BUILD SUCCESSFUL in 42s
+39 actionable tasks: 14 executed, 4 from cache, 21 up-to-date
+Configuration cache entry stored.
