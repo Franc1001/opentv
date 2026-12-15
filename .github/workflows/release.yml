@@ -104,7 +104,7 @@ jobs:
         run: |
           mkdir -p /tmp/ci && cd /tmp/ci
           git init -q && git checkout -q -b ci-results
-          echo "workflow=${{ github.workflow }} run=${{ github.run_id }} ref=${{ github.ref_name }} sha=${{ github.sha }} status=${{ job.status }}" > result.txt
+          echo "workflow=${{ github.workflow }} run=${{ github.run_id }} ref=${{ github.ref_name }} sha=${{ github.sha }} status=${{ job.status }} signed=$([ -n "${KEYSTORE_PATH:-}" ] && echo own-key || echo debug-key)" > result.txt
           if [ -f "$GITHUB_WORKSPACE/gradle-output.log" ]; then
             grep -E '^e: |^w: .*(ServerFailover|EpgSettings|AddSource)|FAILED|What went wrong|Exception' -A3 "$GITHUB_WORKSPACE/gradle-output.log" | head -400 > errors.txt || true
             tail -c 150000 "$GITHUB_WORKSPACE/gradle-output.log" > log-tail.txt
