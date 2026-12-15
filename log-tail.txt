@@ -1,0 +1,213 @@
+Downloading https://services.gradle.org/distributions/gradle-9.1.0-all.zip
+......................10%......................20%......................30%......................40%......................50%.......................60%......................70%......................80%......................90%......................100%
+
+Welcome to Gradle 9.1.0!
+
+Here are the highlights of this release:
+ - Full Java 25 support
+ - Native task graph visualization
+ - Enhanced console output
+
+For more details see https://docs.gradle.org/9.1.0/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :build-logic-settings:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic-settings:generateExternalPluginSpecBuilders
+> Task :build-logic-settings:extractPrecompiledScriptPluginPlugins
+> Task :build-logic-settings:generateScriptPluginAdapters
+> Task :build-logic-settings:pluginDescriptors
+> Task :build-logic-settings:processResources
+> Task :build-logic-settings:compilePluginsBlocks
+> Task :build-logic-settings:generatePrecompiledScriptPluginAccessors
+> Task :build-logic-settings:compileKotlin
+> Task :build-logic-settings:compileJava NO-SOURCE
+> Task :build-logic-settings:classes
+> Task :build-logic-settings:jar
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:compileKotlin NO-SOURCE
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:pluginDescriptors
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+
+> Task :buildSrc:jar
+:jar: No valid plugin descriptors were found in META-INF/gradle-plugins
+
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders
+> Task :build-logic:extractPrecompiledScriptPluginPlugins
+> Task :build-logic:generateScriptPluginAdapters
+> Task :build-logic:pluginDescriptors
+> Task :build-logic:processResources
+> Task :build-logic:compilePluginsBlocks
+> Task :build-logic:generatePrecompiledScriptPluginAccessors
+> Task :build-logic:compileKotlin
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:classes
+> Task :build-logic:jar
+
+> Configure project :lib-decoder-ffmpeg
+Checking the license for package NDK (Side by side) 28.2.13676358 in /usr/local/lib/android/sdk/licenses
+License for package NDK (Side by side) 28.2.13676358 accepted.
+Preparing "Install NDK (Side by side) 28.2.13676358 v.28.2.13676358".
+"Install NDK (Side by side) 28.2.13676358 v.28.2.13676358" ready.
+Installing NDK (Side by side) 28.2.13676358 in /usr/local/lib/android/sdk/ndk/28.2.13676358
+"Install NDK (Side by side) 28.2.13676358 v.28.2.13676358" complete.
+"Install NDK (Side by side) 28.2.13676358 v.28.2.13676358" finished.
+
+> Configure project :test-proguard
+WARNING: BuildType 'debug' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+
+> Task :lib-common:preBuild UP-TO-DATE
+> Task :lib-common:preReleaseBuild UP-TO-DATE
+> Task :lib-container:preBuild UP-TO-DATE
+> Task :lib-container:preReleaseBuild UP-TO-DATE
+> Task :lib-common:writeReleaseAarMetadata
+> Task :lib-database:preBuild UP-TO-DATE
+> Task :lib-container:writeReleaseAarMetadata
+> Task :lib-database:preReleaseBuild UP-TO-DATE
+> Task :lib-datasource:preBuild UP-TO-DATE
+> Task :lib-datasource:preReleaseBuild UP-TO-DATE
+> Task :lib-database:writeReleaseAarMetadata
+> Task :lib-decoder:preBuild UP-TO-DATE
+> Task :lib-datasource:writeReleaseAarMetadata
+> Task :lib-decoder:preReleaseBuild UP-TO-DATE
+> Task :lib-decoder-ffmpeg:preBuild UP-TO-DATE
+> Task :lib-decoder-ffmpeg:preReleaseBuild UP-TO-DATE
+> Task :lib-exoplayer:preBuild UP-TO-DATE
+> Task :lib-exoplayer:preReleaseBuild UP-TO-DATE
+> Task :lib-decoder:writeReleaseAarMetadata
+> Task :lib-extractor:preBuild UP-TO-DATE
+> Task :lib-extractor:preReleaseBuild UP-TO-DATE
+> Task :lib-exoplayer:writeReleaseAarMetadata
+> Task :lib-extractor:writeReleaseAarMetadata
+> Task :lib-decoder-ffmpeg:configureCMakeRelWithDebInfo[arm64-v8a]
+> Task :lib-decoder-ffmpeg:checkReleaseAarMetadata
+> Task :lib-decoder-ffmpeg:buildCMakeRelWithDebInfo[arm64-v8a]
+> Task :lib-decoder-ffmpeg:configureCMakeRelWithDebInfo[armeabi-v7a]
+> Task :lib-decoder-ffmpeg:buildCMakeRelWithDebInfo[armeabi-v7a]
+> Task :lib-decoder-ffmpeg:configureCMakeRelWithDebInfo[x86]
+> Task :lib-decoder-ffmpeg:buildCMakeRelWithDebInfo[x86]
+> Task :lib-decoder-ffmpeg:configureCMakeRelWithDebInfo[x86_64]
+> Task :lib-decoder-ffmpeg:buildCMakeRelWithDebInfo[x86_64]
+> Task :lib-decoder-ffmpeg:mergeReleaseJniLibFolders
+> Task :lib-decoder-ffmpeg:extractDeepLinksForAarRelease
+> Task :lib-common:generateReleaseResources
+> Task :lib-common:packageReleaseResources
+> Task :lib-decoder-ffmpeg:mergeReleaseNativeLibs
+> Task :lib-common:processReleaseNavigationResources
+> Task :lib-decoder-ffmpeg:stripReleaseDebugSymbols
+> Task :lib-container:generateReleaseResources
+> Task :lib-common:javaPreCompileRelease
+> Task :lib-container:packageReleaseResources
+> Task :lib-decoder-ffmpeg:copyReleaseJniLibsProjectAndLocalJars
+> Task :lib-container:processReleaseNavigationResources
+> Task :lib-container:javaPreCompileRelease
+> Task :lib-database:generateReleaseResources
+> Task :lib-database:packageReleaseResources
+> Task :lib-database:processReleaseNavigationResources
+> Task :lib-database:javaPreCompileRelease
+> Task :lib-datasource:generateReleaseResources
+> Task :lib-datasource:packageReleaseResources
+> Task :lib-datasource:processReleaseNavigationResources
+> Task :lib-common:parseReleaseLocalResources
+> Task :lib-database:parseReleaseLocalResources
+> Task :lib-container:parseReleaseLocalResources
+> Task :lib-datasource:parseReleaseLocalResources
+> Task :lib-container:generateReleaseRFile
+> Task :lib-database:generateReleaseRFile
+> Task :lib-datasource:generateReleaseRFile
+> Task :lib-common:generateReleaseRFile
+> Task :lib-datasource:javaPreCompileRelease
+> Task :lib-common:compileReleaseKotlin NO-SOURCE
+
+> Task :lib-common:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :lib-decoder:generateReleaseResources
+> Task :lib-decoder:packageReleaseResources
+> Task :lib-decoder:processReleaseNavigationResources
+> Task :lib-decoder:javaPreCompileRelease
+> Task :lib-decoder:parseReleaseLocalResources
+> Task :lib-decoder-ffmpeg:generateReleaseResources
+> Task :lib-decoder-ffmpeg:packageReleaseResources
+> Task :lib-decoder-ffmpeg:processReleaseNavigationResources
+> Task :lib-decoder:generateReleaseRFile
+> Task :lib-decoder-ffmpeg:parseReleaseLocalResources
+> Task :lib-common:bundleLibCompileToJarRelease
+> Task :lib-exoplayer:generateReleaseResources
+> Task :lib-container:compileReleaseKotlin NO-SOURCE
+> Task :lib-container:compileReleaseJavaWithJavac
+> Task :lib-container:bundleLibCompileToJarRelease
+> Task :lib-database:compileReleaseKotlin NO-SOURCE
+> Task :lib-database:compileReleaseJavaWithJavac
+> Task :lib-database:bundleLibCompileToJarRelease
+> Task :lib-decoder:compileReleaseKotlin NO-SOURCE
+> Task :lib-datasource:compileReleaseKotlin NO-SOURCE
+> Task :lib-datasource:compileReleaseJavaWithJavac
+> Task :lib-datasource:bundleLibCompileToJarRelease
+> Task :lib-decoder:compileReleaseJavaWithJavac
+> Task :lib-decoder:bundleLibCompileToJarRelease
+> Task :lib-decoder-ffmpeg:generateReleaseRFile
+> Task :lib-exoplayer:packageReleaseResources
+> Task :lib-exoplayer:processReleaseNavigationResources
+> Task :lib-extractor:generateReleaseResources
+> Task :lib-extractor:packageReleaseResources
+> Task :lib-extractor:processReleaseNavigationResources
+> Task :lib-exoplayer:parseReleaseLocalResources
+> Task :lib-extractor:parseReleaseLocalResources
+> Task :lib-extractor:javaPreCompileRelease
+> Task :lib-exoplayer:javaPreCompileRelease
+> Task :lib-exoplayer:generateReleaseRFile
+> Task :lib-decoder-ffmpeg:generateReleaseAssets UP-TO-DATE
+> Task :lib-extractor:generateReleaseRFile
+> Task :lib-decoder-ffmpeg:mergeReleaseAssets
+> Task :lib-extractor:compileReleaseKotlin NO-SOURCE
+
+> Task :lib-extractor:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :lib-decoder-ffmpeg:javaPreCompileRelease
+> Task :lib-decoder-ffmpeg:prepareLintJarForPublish
+> Task :lib-decoder-ffmpeg:prepareReleaseArtProfile
+> Task :lib-extractor:bundleLibCompileToJarRelease
+> Task :lib-exoplayer:compileReleaseKotlin NO-SOURCE
+> Task :lib-decoder-ffmpeg:processReleaseManifest
+
+> Task :lib-exoplayer:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :lib-decoder-ffmpeg:writeReleaseAarMetadata
+> Task :lib-exoplayer:bundleLibCompileToJarRelease
+> Task :lib-common:compileReleaseLibraryResources
+> Task :lib-decoder-ffmpeg:extractReleaseAnnotations
+> Task :lib-decoder-ffmpeg:compileReleaseKotlin NO-SOURCE
+> Task :lib-decoder-ffmpeg:compileReleaseJavaWithJavac
+> Task :lib-decoder-ffmpeg:mergeReleaseGeneratedProguardFiles
+> Task :lib-decoder-ffmpeg:mergeReleaseConsumerProguardFiles
+> Task :lib-decoder-ffmpeg:processReleaseJavaRes NO-SOURCE
+> Task :lib-container:compileReleaseLibraryResources
+> Task :lib-database:compileReleaseLibraryResources
+> Task :lib-datasource:compileReleaseLibraryResources
+> Task :lib-decoder:compileReleaseLibraryResources
+> Task :lib-decoder-ffmpeg:compileReleaseNavigationResources
+> Task :lib-decoder-ffmpeg:mapReleaseSourceSetPaths
+> Task :lib-decoder-ffmpeg:mergeReleaseJavaResource
+> Task :lib-decoder-ffmpeg:mergeReleaseResources
+> Task :lib-decoder-ffmpeg:syncReleaseLibJars
+> Task :lib-decoder-ffmpeg:bundleReleaseAar
+> Task :lib-exoplayer:compileReleaseLibraryResources
+> Task :lib-extractor:compileReleaseLibraryResources
+> Task :lib-decoder-ffmpeg:verifyReleaseResources
+> Task :lib-decoder-ffmpeg:assembleRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/opentv/opentv/media/buildout/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 3m 11s
+126 actionable tasks: 126 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.1.0/userguide/configuration_cache_enabling.html
