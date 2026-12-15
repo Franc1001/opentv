@@ -1032,6 +1032,16 @@ class EpgViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { graph.epgRepository.removeFeed(feed) }
     }
 
+    /** Moves a guide's times by [deltaMinutes] (within ±12 hours) and downloads it again. */
+    fun shiftOffset(feed: EpgFeed, deltaMinutes: Int) {
+        val minutes = (feed.offsetMinutes + deltaMinutes).coerceIn(-720, 720)
+        if (minutes == feed.offsetMinutes) return
+        viewModelScope.launch {
+            graph.epgRepository.setFeedOffset(feed, minutes)
+            if (feed.enabled) refresh()
+        }
+    }
+
     fun refresh() {
         if (_ui.value.syncing) return
         viewModelScope.launch {

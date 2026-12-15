@@ -177,6 +177,15 @@ class EpgRepository(
 
     suspend fun setFeedEnabled(id: Long, enabled: Boolean) = feedDao.setEnabled(id, enabled)
 
+    /**
+     * Sets a guide's time offset. The guide's programmes are dropped, since they were stored at
+     * the old times; the next sync writes them again, shifted.
+     */
+    suspend fun setFeedOffset(feed: EpgFeed, minutes: Int) {
+        feedDao.update(feed.copy(offsetMinutes = minutes))
+        programmeDao.deleteForFeed(feed.id)
+    }
+
     suspend fun removeFeed(feed: EpgFeed) {
         // A removed feed takes its guide data with it — orphaned programmes would otherwise
         // keep matching channels forever with content that never refreshes.
@@ -334,6 +343,7 @@ class EpgRepository(
     ): FeedResult {
         val batch = ArrayList<Programme>(BATCH_SIZE)
         val aliases = ArrayList<EpgChannelAlias>(256)
+        val offsetMillis = feed.offsetMinutes * 60_000L
         var written = 0
 
         try {
@@ -349,7 +359,12 @@ class EpgRepository(
                             normalizedKey = ChannelNameNormalizer.normalize(displayName ?: id).groupKey,
                         )
                     },
-                    onProgramme = { programme ->
+                    onProgramme = { parsed ->
+                        // A guide written on the wrong clock is moved by the user's offset.
+                        val programme = if (offsetMillis == 0L) parsed else parsed.copy(
+                            startUtcMillis = parsed.startUtcMillis + offsetMillis,
+                            endUtcMillis = parsed.endUtcMillis + offsetMillis,
+                        )
                         // Skip anything that finished before the retention cut-off; no point
                         // writing rows we are about to prune.
                         if (programme.endUtcMillis >= nowUtcMillis - retentionMillis) {

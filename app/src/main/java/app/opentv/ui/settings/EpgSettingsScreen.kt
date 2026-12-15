@@ -123,6 +123,7 @@ fun EpgSettingsScreen(
                     feed = feed,
                     onToggle = { enabled -> viewModel.setEnabled(feed, enabled) },
                     onRemove = { viewModel.remove(feed) },
+                    onShiftOffset = { delta -> viewModel.shiftOffset(feed, delta) },
                 )
             }
 
@@ -172,6 +173,7 @@ private fun FeedRow(
     feed: EpgFeed,
     onToggle: (Boolean) -> Unit,
     onRemove: () -> Unit,
+    onShiftOffset: (Int) -> Unit,
 ) {
     Card {
         Row(
@@ -191,6 +193,18 @@ private fun FeedRow(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                // Time offset, in half-hour steps: for a guide written on the wrong clock.
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        stringResource(R.string.settings_epg_offset) + ": " +
+                            stringResource(R.string.settings_epg_offset_value, offsetLabel(feed.offsetMinutes)),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    TextButton(onClick = { onShiftOffset(-30) }) { Text("−") }
+                    TextButton(onClick = { onShiftOffset(30) }) { Text("+") }
+                }
             }
 
             // User-added feeds can be removed; provider and built-in ones only toggled.
@@ -201,4 +215,11 @@ private fun FeedRow(
             Switch(checked = feed.enabled, onCheckedChange = onToggle)
         }
     }
+}
+
+/** `+1`, `-0.5`, `0`: hours, with a sign when not zero. */
+private fun offsetLabel(minutes: Int): String {
+    val hours = if (minutes % 60 == 0) (minutes / 60).toString()
+    else "%.1f".format(java.util.Locale.ROOT, minutes / 60.0)
+    return if (minutes > 0) "+$hours" else hours
 }
