@@ -1,0 +1,95 @@
+name: FFmpeg decoder
+
+# Builds Media3's FFmpeg audio decoder (AC-3, E-AC-3, DTS, MP2, TrueHD and more) from source and
+# publishes it as a pre-release asset. Google does not publish this module, so it is built here
+# once per Media3 version; the app builds download it from that release.
+#
+# Run it by hand from the Actions tab, or by changing this file. Keep MEDIA3_VERSION equal to
+# media3 in gradle/libs.versions.toml.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ffmpeg.yml']
+
+permissions:
+  contents: write
+
+env:
+  MEDIA3_VERSION: '1.11.0'
+  NDK_VERSION: '26.1.10909125'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out Media3
+        uses: actions/checkout@v4
+        with:
+          repository: androidx/media
+          ref: ${{ env.MEDIA3_VERSION }}
+          path: media
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install the NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;${NDK_VERSION}" > /dev/null
+          echo "NDK_PATH=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Build FFmpeg
+        run: |
+          MODULE="$GITHUB_WORKSPACE/media/libraries/decoder_ffmpeg/src/main"
+          cd "$MODULE/jni"
+          git clone -q https://github.com/FFmpeg/FFmpeg.git ffmpeg --branch=release/6.0 --depth=1
+          ./build_ffmpeg.sh "$MODULE" "$NDK_PATH" linux-x86_64 23 \
+            ac3 eac3 dca mlp truehd mp2 mp3 aac vorbis opus flac alac pcm_mulaw pcm_alaw amrnb amrwb 2>&1 | tail -40
+
+      - name: Build the decoder library
+        working-directory: media
+        run: |
+          ./gradlew :lib-decoder-ffmpeg:assembleRelease --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/gradle-output.log"
+          exit ${PIPESTATUS[0]}
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          AAR=$(find media/libraries/decoder_ffmpeg media/build -name '*release*.aar' 2>/dev/null | head -1)
+          [ -z "$AAR" ] && AAR=$(find media -path '*decoder*ffmpeg*' -name '*.aar' | head -1)
+          if [ -z "$AAR" ]; then echo "::error::No AAR produced"; exit 1; fi
+          OUT="media3-decoder-ffmpeg-${MEDIA3_VERSION}.aar"
+          cp "$AAR" "$OUT"
+          ls -la "$OUT"
+          TAG="ffmpeg-${MEDIA3_VERSION}"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$OUT" --clobber
+          else
+            gh release create "$TAG" "$OUT" --prerelease \
+              --title "FFmpeg audio decoder for Media3 ${MEDIA3_VERSION}" \
+              --notes "Built from androidx/media ${MEDIA3_VERSION} and FFmpeg 6.0. Used by the app builds; not an app release."
+          fi
+
+      # Writes the outcome to the ci-results-ffmpeg branch, so it can be read with git alone.
+      - name: Report the result
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/ci && cd /tmp/ci
+          git init -q && git checkout -q -b ci-results-ffmpeg
+          echo "workflow=${{ github.workflow }} run=${{ github.run_id }} sha=${{ github.sha }} status=${{ job.status }}" > result.txt
+          if [ -f "$GITHUB_WORKSPACE/gradle-output.log" ]; then
+            grep -E 'error|FAILED|What went wrong' -A3 "$GITHUB_WORKSPACE/gradle-output.log" | head -300 > errors.txt || true
+            tail -c 100000 "$GITHUB_WORKSPACE/gradle-output.log" > log-tail.txt
+          fi
+          git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "${{ github.workflow }} ${{ job.status }}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" ci-results-ffmpeg
