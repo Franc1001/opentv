@@ -5,6 +5,7 @@
  */
 package app.opentv.data.repo
 
+import app.opentv.core.ServerFailover
 import app.opentv.data.db.SourceDao
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
@@ -28,7 +29,14 @@ class SourceRepository(
     suspend fun byId(id: Long): Source? = dao.byId(id)
 
     suspend fun save(source: Source): Long = withContext(Dispatchers.IO) {
-        val normalised = source.copy(url = normaliseUrl(source.url, source.kind))
+        val normalised = source.copy(
+            url = normaliseUrl(source.url, source.kind),
+            backupUrls = ServerFailover.parseBackups(source.backupUrls)
+                .map { normaliseUrl(it, source.kind) }
+                .distinct()
+                .joinToString("\n")
+                .ifEmpty { null },
+        )
         if (source.id == 0L) dao.insert(normalised)
         else {
             dao.update(normalised)
@@ -36,8 +44,29 @@ class SourceRepository(
         }
     }
 
-    /** Checks the details work before the user is committed to them. */
+    /**
+     * Checks the details work before the user is committed to them.
+     *
+     * With backup servers, the main address is tried first and each backup after it, so an
+     * account whose main DNS is down can still be added; the message says which one answered.
+     */
     suspend fun test(source: Source): Result<String> = withContext(Dispatchers.IO) {
+        val backups = if (source.kind == SourceKind.M3U && isLocal(source.url)) emptyList()
+        else ServerFailover.parseBackups(source.backupUrls)
+        val first = testOne(source)
+        if (first.isSuccess || backups.isEmpty()) return@withContext first
+        for ((index, backup) in backups.withIndex()) {
+            val result = testOne(source.copy(url = backup))
+            if (result.isSuccess) {
+                return@withContext Result.success(
+                    result.getOrThrow() + " (main server failed; backup server ${index + 1} answered)",
+                )
+            }
+        }
+        first
+    }
+
+    private suspend fun testOne(source: Source): Result<String> = withContext(Dispatchers.IO) {
         runCatching {
             when (source.kind) {
                 SourceKind.XTREAM -> {

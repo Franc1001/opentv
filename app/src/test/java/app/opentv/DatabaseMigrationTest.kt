@@ -84,6 +84,7 @@ class DatabaseMigrationTest {
         OpenTvDatabase.MIGRATION_12_13,
         OpenTvDatabase.MIGRATION_13_14,
         OpenTvDatabase.MIGRATION_14_15,
+        OpenTvDatabase.MIGRATION_15_16,
     )
 
     /** A v2 database with the things a user would miss if the upgrade wiped them. */

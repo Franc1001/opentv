@@ -48,6 +48,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AspectRatio
+import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Audiotrack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.FastForward
@@ -111,6 +112,7 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import app.opentv.R
 import app.opentv.core.AppSettings
+import app.opentv.core.ServerFailover
 import app.opentv.core.ServiceLocator
 import app.opentv.core.SleepTimer
 import app.opentv.core.findActivity
@@ -965,6 +967,23 @@ fun PlayerScreen(
                     if (variants.size > 1) {
                         add(ChipSpec(Icons.Filled.HighQuality, stringResource(R.string.player_quality), panel == Panel.QUALITY) {
                             panel = if (panel == Panel.QUALITY) Panel.NONE else Panel.QUALITY; interaction++
+                        })
+                    }
+                    // Backup servers: only offered when this channel's account has more than one.
+                    val serverChannel = variants.firstOrNull { it.id == currentId }
+                    if (serverChannel != null && ServerFailover.serverCount(serverChannel.sourceId) > 1) {
+                        val switchedFormat = stringResource(R.string.player_switched_server)
+                        add(ChipSpec(Icons.Filled.Dns, stringResource(R.string.player_switch_server), false) {
+                            ServerFailover.switchToNext(serverChannel.sourceId)?.let { server ->
+                                android.widget.Toast.makeText(
+                                    context,
+                                    switchedFormat.format(ServerFailover.label(server)),
+                                    android.widget.Toast.LENGTH_SHORT,
+                                ).show()
+                            }
+                            // Same URL, so a fresh load: the HTTP layer now sends it to the new server.
+                            controller.retry()
+                            interaction++
                         })
                     }
                     add(ChipSpec(Icons.Filled.AspectRatio, stringResource(R.string.player_aspect), panel == Panel.ASPECT) {

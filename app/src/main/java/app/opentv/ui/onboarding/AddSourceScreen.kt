@@ -50,6 +50,7 @@ import app.opentv.R
 import app.opentv.core.AppSettings
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
+import app.opentv.data.repo.SourceRepository
 import app.opentv.ui.SourcesViewModel
 import app.opentv.ui.channels.readClipboardText
 
@@ -125,6 +126,7 @@ fun AddSourceScreen(
     var showAdvanced by remember { mutableStateOf(false) }
     var userAgent by remember(existing?.id) { mutableStateOf(existing?.userAgent ?: Source.DEFAULT_USER_AGENT) }
     var timezone by remember(existing?.id) { mutableStateOf(existing?.timezone ?: "") }
+    var backupUrls by remember(existing?.id) { mutableStateOf(existing?.backupUrls ?: "") }
 
     // Editing copies onto the existing row, so id, enabled state, live format and last-sync stamp
     // are preserved; a fresh add starts from a blank Source (id 0, so save() inserts).
@@ -141,6 +143,7 @@ fun AddSourceScreen(
         epgUrl = epgUrl.takeIf { it.isNotBlank() },
         userAgent = userAgent.ifBlank { Source.DEFAULT_USER_AGENT },
         timezone = timezone.takeIf { it.isNotBlank() },
+        backupUrls = backupUrls.takeIf { it.isNotBlank() },
     )
 
     val canSubmit = url.isNotBlank() && when (kind) {
@@ -245,6 +248,24 @@ fun AddSourceScreen(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 modifier = Modifier.fillMaxWidth(),
             )
+
+            if (!SourceRepository.isLocal(url)) {
+                Spacer(Modifier.height(12.dp))
+                RemoteTextField(
+                    value = backupUrls,
+                    onValueChange = { backupUrls = it },
+                    label = { Text(stringResource(R.string.onboarding_backup_servers)) },
+                    supportingText = { Text(stringResource(R.string.onboarding_backup_servers_help)) },
+                    trailingIcon = {
+                        PasteButton { pasted ->
+                            backupUrls = if (backupUrls.isBlank()) pasted else backupUrls.trimEnd() + "\n" + pasted
+                        }
+                    },
+                    singleLine = false,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
 
             if (kind == SourceKind.XTREAM) {
                 Spacer(Modifier.height(12.dp))

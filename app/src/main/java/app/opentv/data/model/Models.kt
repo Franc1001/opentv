@@ -98,6 +98,12 @@ data class Source(
     @ColumnInfo(defaultValue = "1") val syncLive: Boolean = true,
     @ColumnInfo(defaultValue = "1") val syncMovies: Boolean = true,
     @ColumnInfo(defaultValue = "1") val syncSeries: Boolean = true,
+    /**
+     * Backup server addresses for this same account, one per line. Providers often hand out
+     * several DNS names for one login; when the active one stops answering, the app moves to the
+     * next on its own (see [app.opentv.core.ServerFailover]). Null or blank means none.
+     */
+    val backupUrls: String? = null,
 ) {
     companion object {
         const val DEFAULT_USER_AGENT: String = "OpenTV/0.1 (Android)"
@@ -255,6 +261,11 @@ data class EpgFeed(
     val lastSyncMillis: Long = 0,
     /** Human-readable outcome of the last sync attempt, shown in settings. */
     val lastResult: String = "",
+    /**
+     * Minutes added to every programme time in this guide, for a feed whose clock is off
+     * (a guide written in the wrong timezone). Negative moves the guide earlier.
+     */
+    @ColumnInfo(defaultValue = "0") val offsetMinutes: Int = 0,
 )
 
 /**

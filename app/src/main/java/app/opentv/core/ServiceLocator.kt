@@ -19,6 +19,10 @@ import app.opentv.data.repo.SourceRepository
 import app.opentv.recording.RecordingEngine
 import app.opentv.player.LivePlaybackSession
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 
 /**
@@ -46,8 +50,22 @@ object ServiceLocator {
 
         val database: OpenTvDatabase by lazy { OpenTvDatabase.build(context) }
 
+        /** Background work that lives as long as the app: keeps [ServerFailover] up to date. */
+        private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+        init {
+            ServerFailover.init(appContext)
+            appScope.launch {
+                database.sources().observeAll().collect { ServerFailover.update(it) }
+            }
+        }
+
         val httpClient: OkHttpClient by lazy {
             OkHttpClient.Builder()
+                // Backup servers: a request for an account's server goes to the one that is
+                // answering. Every other client below is built from this one, so the player,
+                // downloads and recordings share it.
+                .addInterceptor(ServerFailover.Interceptor)
                 .connectTimeout(15, TimeUnit.SECONDS)
                 // Generous: catalogue endpoints on a busy panel can take a long time to
                 // produce 40,000 rows, and timing out mid-list is worse than waiting.
